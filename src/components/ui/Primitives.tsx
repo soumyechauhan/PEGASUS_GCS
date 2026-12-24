@@ -49,3 +49,7 @@ export const Stat: React.FC<{ label: string; value: React.ReactNode; unit?: stri
     </span>
   </div>
 );
+/** Keyboard shortcut label. */
+export const Kbd: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <kbd className="kbd">{children}</kbd>
+);

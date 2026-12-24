@@ -49,9 +49,7 @@ const AltitudePanel: React.FC = () => {
           </div>
           <div className="alt-ticks num" aria-hidden="true">
             {[25, 20, 15, 10, 5, 0].map((v) => (
-              <span key={v} style={{ bottom: pct(v) }}>
-                {v}
-              </span>
+              <span key={v} style={{ bottom: pct(v) }}>{v}</span>
             ))}
           </div>
         </div>
@@ -68,9 +66,7 @@ const AttitudePanel: React.FC = () => {
       <div className="att-body">
         <svg viewBox="-50 -50 100 100" className="att-ball" role="img" aria-label={`Roll ${telemetry.rollDeg.toFixed(1)}°, pitch ${telemetry.pitchDeg.toFixed(1)}°`}>
           <defs>
-            <clipPath id="att-clip">
-              <circle r="46" />
-            </clipPath>
+            <clipPath id="att-clip"><circle r="46" /></clipPath>
           </defs>
           <g clipPath="url(#att-clip)">
             <g transform={`rotate(${-telemetry.rollDeg}) translate(0 ${pitchPx})`}>
@@ -132,20 +128,14 @@ const CameraPanel: React.FC = () => {
         <>
           <div className="seg" role="radiogroup" aria-label="Camera view">
             {(
-              [
-                ['fpv', 'FPV'],
-                ['downward', 'Down'],
-                ['map', 'Map'],
-              ] as [ViewMode, string][]
+              [['fpv', 'FPV'], ['downward', 'Down'], ['map', 'Map']] as [ViewMode, string][]
             ).map(([id, lbl]) => (
               <button key={id} role="radio" aria-checked={view === id} className={view === id ? 'on' : ''} onClick={() => setView(id)}>
                 {lbl}
               </button>
             ))}
           </div>
-          <button className="btn" onClick={() => capturePhoto()} title="Capture photo (C)">
-            Photo
-          </button>
+          <button className="btn" onClick={() => capturePhoto()} title="Capture photo (C)">Photo</button>
           <button className={`btn ${isRecording ? 'btn-rec' : ''}`} onClick={toggleRecording} title="Record (R)">
             {isRecording ? '■ Stop' : '● Record'}
           </button>
@@ -154,25 +144,19 @@ const CameraPanel: React.FC = () => {
     >
       <div className={`viewport view-${view}`}>
         {view === 'map' ? (
-          <div className="viewport-map">
-            <MissionMap />
-          </div>
+          <div className="viewport-map"><MissionMap /></div>
         ) : (
           <>
             <div className="fpv-bg" style={view === 'fpv' ? { transform: `rotate(${-telemetry.rollDeg}deg) translateY(${telemetry.pitchDeg * 2}px)` } : undefined}>
               <div className="fpv-sky" />
               <div className="fpv-ground" />
             </div>
-            <div className="hud-top num">
-              {Math.round(telemetry.headingDeg)}° {compassPoint(telemetry.headingDeg)}
-            </div>
+            <div className="hud-top num">{Math.round(telemetry.headingDeg)}° {compassPoint(telemetry.headingDeg)}</div>
             <div className="hud-box hud-left">
-              <strong className="num">{telemetry.groundSpeedMs.toFixed(1)}</strong>
-              <small>m/s</small>
+              <strong className="num">{telemetry.groundSpeedMs.toFixed(1)}</strong><small>m/s</small>
             </div>
             <div className={`hud-box hud-right ${altStatus !== 'nominal' ? 'hud-alert' : ''}`}>
-              <strong className="num">{telemetry.altitudeAglFt.toFixed(1)}</strong>
-              <small>ft</small>
+              <strong className="num">{telemetry.altitudeAglFt.toFixed(1)}</strong><small>ft</small>
             </div>
             <svg className="hud-reticle" viewBox="-30 -30 60 60" aria-hidden="true">
               {view === 'downward' ? (
@@ -184,10 +168,7 @@ const CameraPanel: React.FC = () => {
                   <line y1="8" y2="22" x1="0" x2="0" />
                 </>
               ) : (
-                <>
-                  <line x1="-20" x2="-6" y1="0" y2="0" />
-                  <line x1="6" x2="20" y1="0" y2="0" />
-                </>
+                <><line x1="-20" x2="-6" y1="0" y2="0" /><line x1="6" x2="20" y1="0" y2="0" /></>
               )}
             </svg>
             {isRecording && <div className="hud-rec">● REC</div>}
@@ -201,8 +182,7 @@ const CameraPanel: React.FC = () => {
         )}
         {isStale && (
           <div className="hud-stale" role="alert">
-            <strong>Telemetry lost</strong>
-            <span>Values shown are the last received</span>
+            <strong>Telemetry lost</strong><span>Values shown are the last received</span>
           </div>
         )}
       </div>
@@ -210,16 +190,49 @@ const CameraPanel: React.FC = () => {
   );
 };
 
+/** Displays real BME680 values separately from simulated flight telemetry. */
 const AtmospherePanel: React.FC = () => {
-  const { telemetry, settings } = useGcs();
-  const t = formatTempValue(telemetry.tempC, settings.tempUnit);
+  const { environmentReading, environmentStale, telemetry, settings } = useGcs();
+
+  const hasRealSensor = !!environmentReading && !environmentStale;
+
+  // Never label fallback simulator values as real sensor data.
+  const tempC = hasRealSensor ? environmentReading.tempC : telemetry.tempC;
+  const humidity = hasRealSensor ? environmentReading.humidityPct : telemetry.humidityPct;
+  const pressure = hasRealSensor ? environmentReading.pressureHpa : telemetry.pressureHpa;
+
+  const t = formatTempValue(tempC, settings.tempUnit);
+
   return (
-    <Panel title="Atmosphere">
+    <Panel
+      title="Atmosphere"
+      className="atmosphere-panel"
+      right={
+        <span className={`status-tag ${hasRealSensor ? 'status-real' : 'status-sim'}`}>
+          <span className="status-dot" />
+          {hasRealSensor ? 'REAL BME680' : 'SIM / OFFLINE'}
+        </span>
+      }
+    >
       <dl className="kv kv-3">
-        <div><dt>Temp</dt><dd className="num">{t.value}<small> {t.unit}</small></dd></div>
-        <div><dt>Humidity</dt><dd className="num">{telemetry.humidityPct.toFixed(1)}<small> %</small></dd></div>
-        <div><dt>Pressure</dt><dd className="num">{telemetry.pressureHpa.toFixed(1)}<small> hPa</small></dd></div>
+        <div>
+          <dt>Temperature</dt>
+          <dd className="num">{t.value}<small> {t.unit}</small></dd>
+        </div>
+        <div>
+          <dt>Humidity</dt>
+          <dd className="num">{humidity.toFixed(1)}<small> %</small></dd>
+        </div>
+        <div>
+          <dt>Pressure</dt>
+          <dd className="num">{pressure.toFixed(1)}<small> hPa</small></dd>
+        </div>
       </dl>
+      <div className="muted atmosphere-source">
+        {hasRealSensor
+          ? `BME680 · Updated ${new Date(environmentReading.timestamp).toLocaleTimeString()}`
+          : 'Simulated values · Waiting for live BME680 data'}
+      </div>
     </Panel>
   );
 };
@@ -237,18 +250,9 @@ const ZonesPanel: React.FC = () => {
           return (
             <li key={z.id}>
               <button className={`zone ${active ? 'on' : ''}`} onClick={() => setActiveZoneId(z.id)} aria-pressed={active}>
-                <span className="zone-name">
-                  {z.name} <span className="muted">· {z.targetFt} ft</span>
-                </span>
+                <span className="zone-name">{z.name} <span className="muted">· {z.targetFt} ft</span></span>
                 <span className="zone-meta num">
-                  {done ? (
-                    <span className="tone-ok">✓ Done</span>
-                  ) : (
-                    <>
-                      {Math.min(n, 2)}/2{p ? ' · photo' : ''}
-                      {z.centre ? ' · GPS' : ''}
-                    </>
-                  )}
+                  {done ? <span className="tone-ok">✓ Done</span> : <>{Math.min(n, 2)}/2{p ? ' · photo' : ''}{z.centre ? ' · GPS' : ''}</>}
                 </span>
               </button>
             </li>
@@ -256,12 +260,8 @@ const ZonesPanel: React.FC = () => {
         })}
       </ul>
       <div className="btn-row">
-        <button className="btn btn-primary" onClick={logSample} title="Log reading at selected zone (L)">
-          Log reading
-        </button>
-        <button className="btn" onClick={() => recordZoneCentre()} title="Save zone GPS centre (G)">
-          Save GPS
-        </button>
+        <button className="btn btn-primary" onClick={logSample} title="Log reading at selected zone (L)">Log reading</button>
+        <button className="btn" onClick={() => recordZoneCentre()} title="Save zone GPS centre (G)">Save GPS</button>
       </div>
     </Panel>
   );
@@ -276,9 +276,7 @@ const TechTasksPanel: React.FC = () => {
           <li key={t.id}>
             <label className={`task ${techDone[t.id] ? 'done' : ''}`}>
               <input type="checkbox" checked={techDone[t.id]} onChange={() => toggleTechTask(t.id)} />
-              <span className="task-box" aria-hidden="true">
-                {techDone[t.id] ? '✓' : ''}
-              </span>
+              <span className="task-box" aria-hidden="true">{techDone[t.id] ? '✓' : ''}</span>
               <span>{t.label}</span>
             </label>
           </li>
@@ -305,9 +303,7 @@ export const FlightTab: React.FC = () => {
           <AtmospherePanel />
           {missionType === 'science' ? <ZonesPanel /> : <TechTasksPanel />}
           <Panel title="Map" className="map-panel">
-            <div className="map-wrap">
-              <MissionMap />
-            </div>
+            <div className="map-wrap"><MissionMap /></div>
           </Panel>
         </div>
       </div>

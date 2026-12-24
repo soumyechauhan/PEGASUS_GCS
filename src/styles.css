@@ -413,3 +413,2619 @@ h1, h2, h3, p, figure { margin: 0; }
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- Compact PEGASUS navigation ---------- */
+.navbar {
+  min-height: 38px;
+  gap: 8px;
+}
+.tabs {
+  align-items: center;
+  gap: 2px;
+}
+.tab {
+  padding: 6px 9px 7px;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tab.on::after {
+  left: 9px;
+  right: 9px;
+  height: 2px;
+}
+.nav-meta {
+  font-size: 11px;
+  gap: 7px;
+}
+
+/* ---------- Mars prediction panel alignment ---------- */
+.mars-panel {
+  min-width: 0;
+  padding: 11px;
+}
+.mars-panel .panel-hdr {
+  align-items: center;
+  gap: 8px;
+}
+.mars-panel .panel-title {
+  font-size: 12px;
+}
+.mars-panel .tag {
+  font-size: 10px;
+}
+.mars-panel > div[style*="grid-template-columns"] {
+  gap: 8px !important;
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+}
+.mars-panel .num {
+  font-size: 16px !important;
+  line-height: 1.3;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.mars-panel .muted.small {
+  font-size: 10px;
+  line-height: 1.45;
+}
+.mars-panel > div[style*="grid-template-columns"] > div {
+  min-width: 0;
+}
+.mars-panel > div[style*="border-top"] {
+  padding-top: 8px !important;
+}
+.mars-panel > div[style*="grid-template-columns"] .num {
+  margin-top: 3px;
+}
+@media (max-width: 700px) {
+  .mars-panel > div[style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .tab {
+    padding-left: 7px;
+    padding-right: 7px;
+    font-size: 11px;
+  }
+  .nav-meta {
+    font-size: 10px;
+  }
+}
+
+/* ---------- BME680 live sensor alignment ---------- */
+.bme-panel {
+  padding: 9px 11px;
+  min-width: 0;
+}
+.bme-panel .panel-hdr {
+  margin-bottom: 3px;
+}
+.bme-panel .panel-title {
+  font-size: 12px;
+}
+.bme-panel > div[style*="grid-template-columns"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: center;
+  gap: 12px !important;
+  padding: 7px 4px !important;
+}
+.bme-panel > div[style*="grid-template-columns"] > div {
+  min-width: 0;
+  text-align: left;
+}
+.bme-panel .num {
+  font-size: 20px !important;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.bme-panel .muted.small {
+  font-size: 11px;
+}
+
+/* ---------- Smaller Mars atmospheric model ---------- */
+.mars-panel {
+  padding: 8px 10px;
+}
+.mars-panel .panel-hdr {
+  margin-bottom: 2px;
+}
+.mars-panel .panel-title {
+  font-size: 11px;
+}
+.mars-panel > div[style*="grid-template-columns"] {
+  gap: 6px !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+}
+.mars-panel .num {
+  font-size: 14px !important;
+  line-height: 1.25;
+}
+.mars-panel .muted.small {
+  font-size: 10px;
+  line-height: 1.35;
+}
+.mars-panel > div[style*="border-top"] {
+  padding-top: 6px !important;
+}
+.mars-panel > div[style*="grid-template-columns"] > div {
+  min-width: 0;
+}
+.mars-panel > div[style*="grid-template-columns"] .num {
+  overflow-wrap: anywhere;
+}
+.mars-panel .tag {
+  font-size: 9px;
+}
+
+@media (max-width: 600px) {
+  .bme-panel > div[style*="grid-template-columns"] {
+    gap: 5px !important;
+  }
+  .bme-panel .num {
+    font-size: 16px !important;
+  }
+}
+
+/* ==========================================
+   FINAL SCIENCE TAB ALIGNMENT
+   ========================================== */
+
+/* BME680: three equal, centered sensor columns */
+.bme-panel {
+  position: relative;
+  z-index: 3;
+  isolation: isolate;
+  background: #101012 !important;
+  padding: 8px 12px !important;
+  overflow: hidden;
+}
+
+.bme-panel > div[style*="grid-template-columns"] {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  justify-items: center !important;
+  gap: 8px !important;
+  padding: 5px 0 !important;
+}
+
+.bme-panel > div[style*="grid-template-columns"] > div {
+  width: 100%;
+  min-width: 0;
+  text-align: center !important;
+}
+
+.bme-panel .num {
+  display: block;
+  font-size: 19px !important;
+  line-height: 1.2 !important;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+.bme-panel .muted.small {
+  font-size: 10px !important;
+}
+
+/* Mars model: compact height and typography */
+.mars-panel {
+  position: relative;
+  z-index: 3;
+  isolation: isolate;
+  background: #101012 !important;
+  padding: 7px 10px !important;
+  overflow: hidden;
+}
+
+.mars-panel .panel-hdr {
+  margin-bottom: 0 !important;
+  min-height: 18px;
+}
+
+.mars-panel .panel-title {
+  font-size: 11px !important;
+  line-height: 1.2;
+}
+
+.mars-panel > div[style*="grid-template-columns"] {
+  gap: 5px !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+.mars-panel .num {
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+}
+
+.mars-panel .muted.small {
+  font-size: 9px !important;
+  line-height: 1.3 !important;
+}
+
+.mars-panel .tag {
+  font-size: 9px !important;
+  padding: 2px 5px;
+}
+
+.mars-panel > div[style*="border-top"] {
+  padding-top: 5px !important;
+}
+
+.mars-panel > div:last-child {
+  padding-top: 4px !important;
+  font-size: 9px !important;
+}
+
+/* Prevent lower Science content from showing through panels */
+.main-science,
+.main-science .page {
+  position: relative;
+}
+
+.main-science .bme-panel,
+.main-science .mars-panel {
+  box-sizing: border-box;
+}
+
+.main-science .grid-sci {
+  position: relative;
+  z-index: 0;
+  margin-top: 0;
+}
+
+/* Small screens */
+@media (max-width: 700px) {
+  .bme-panel .num {
+    font-size: 15px !important;
+  }
+
+  .mars-panel > div[style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ==========================================
+   FIX CLIPPED SCIENCE DATA
+   ========================================== */
+
+/* Allow panels to expand to fit their content */
+.bme-panel,
+.mars-panel {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  box-sizing: border-box;
+}
+
+/* BME680: restore enough vertical space for readings */
+.bme-panel {
+  padding: 12px 14px !important;
+  min-height: 112px !important;
+}
+
+.bme-panel > div[style*="grid-template-columns"] {
+  min-height: 55px;
+  padding: 10px 0 8px !important;
+  align-items: center !important;
+}
+
+.bme-panel > div[style*="grid-template-columns"] > div {
+  overflow: visible !important;
+}
+
+.bme-panel .num {
+  font-size: 19px !important;
+  line-height: 1.5 !important;
+  padding-bottom: 2px;
+  overflow: visible !important;
+}
+
+/* Mars: compact, but never cut off forecast information */
+.mars-panel {
+  padding: 10px 12px !important;
+}
+
+.mars-panel > div {
+  overflow: visible !important;
+}
+
+.mars-panel > div[style*="grid-template-columns"] {
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+  overflow: visible !important;
+}
+
+.mars-panel .num {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  overflow: visible !important;
+}
+
+.mars-panel .muted.small {
+  line-height: 1.5 !important;
+}
+
+.mars-panel > div[style*="border-top"] {
+  padding-top: 8px !important;
+  overflow: visible !important;
+}
+
+/* Keep all three sensor columns aligned */
+.bme-panel > div[style*="grid-template-columns"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.bme-panel > div[style*="grid-template-columns"] > div {
+  text-align: center !important;
+  min-width: 0;
+}
+
+/* Ensure the Science page does not crop its panels */
+.main-science,
+.main-science .page {
+  height: auto !important;
+  min-height: 0;
+  overflow: visible !important;
+}
+
+
+/* =====================================================
+   PEGASUS SCIENCE TAB — FINAL ALIGNMENT OVERRIDES
+   ===================================================== */
+
+/* Let the Science page scroll instead of clipping content */
+.main.main-science {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.main-science .page {
+  height: auto !important;
+  min-height: 100%;
+  overflow: visible !important;
+  gap: 9px;
+}
+
+/* Keep the live sensor and Mars prediction panels compact */
+.main-science .bme-panel,
+.main-science .mars-panel {
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  padding: 9px 12px !important;
+  box-sizing: border-box;
+}
+
+/* Consistent panel headings */
+.main-science .bme-panel .panel-hdr,
+.main-science .mars-panel .panel-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 20px;
+  margin-bottom: 2px;
+}
+
+.main-science .bme-panel .panel-title,
+.main-science .mars-panel .panel-title {
+  font-size: 11px !important;
+  line-height: 1.3;
+}
+
+/* BME680: three equally sized columns */
+.main-science .bme-panel > div[style*="grid-template-columns"] {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  justify-items: center !important;
+  gap: 8px !important;
+  padding: 7px 4px !important;
+  min-height: 0;
+}
+
+.main-science .bme-panel > div[style*="grid-template-columns"] > div {
+  min-width: 0;
+  width: 100%;
+  text-align: center !important;
+}
+
+.main-science .bme-panel .num {
+  font-size: 17px !important;
+  line-height: 1.3 !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.main-science .bme-panel .muted.small {
+  font-size: 10px !important;
+}
+
+/* Mars prediction: consistent metric alignment */
+.main-science .mars-panel > div[style*="grid-template-columns"] {
+  gap: 8px !important;
+  padding: 6px 4px !important;
+}
+
+.main-science .mars-panel > div[style*="grid-template-columns"] > div {
+  min-width: 0;
+}
+
+.main-science .mars-panel .num {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  overflow-wrap: anywhere;
+}
+
+.main-science .mars-panel .muted.small {
+  font-size: 9px !important;
+  line-height: 1.4 !important;
+}
+
+/* Lower Science panels */
+.main-science .grid-sci {
+  flex: 1 0 auto;
+  min-height: 0;
+  margin-top: 0;
+  align-items: start;
+  gap: 9px;
+}
+
+.main-science .grid-sci > .col {
+  min-width: 0;
+  gap: 9px;
+}
+
+/* Tables: compact, aligned and readable */
+.main-science .table {
+  font-size: 11px;
+}
+
+.main-science .table th {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.main-science .table td {
+  vertical-align: middle;
+}
+
+.main-science .num-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Narrow screens */
+@media (max-width: 700px) {
+  .main-science .bme-panel .num {
+    font-size: 14px !important;
+  }
+
+  .main-science .mars-panel > div[style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .main-science .grid-sci {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   PEGASUS - CONSOLIDATED UI ALIGNMENT
+   ============================================================ */
+
+/* ---------- Compact navigation ---------- */
+
+.topbar {
+  min-height: 56px;
+  padding: 6px 14px;
+  gap: 12px;
+  align-items: center;
+}
+
+.brand {
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.brand-mark {
+  width: 27px;
+  height: 27px;
+}
+
+.brand-name {
+  font-size: 17px;
+  letter-spacing: 0.12em;
+}
+
+.brand-sub {
+  font-size: 10px;
+}
+
+.seg-mission {
+  flex: 0 0 auto;
+}
+
+.seg-mission button {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.mclock {
+  flex: 0 0 auto;
+  gap: 5px;
+}
+
+.mclock-time {
+  min-width: 58px;
+  font-size: 18px;
+}
+
+.timer-btn {
+  width: 27px;
+  height: 27px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.readouts {
+  align-items: center;
+  gap: 17px;
+  margin-left: auto;
+}
+
+.readout {
+  min-width: 48px;
+}
+
+.readout-lbl {
+  font-size: 10px;
+}
+
+.readout-val {
+  min-height: 21px;
+  font-size: 16px;
+}
+
+.readout-val small {
+  font-size: 10px;
+}
+
+.top-actions {
+  flex: 0 0 auto;
+  gap: 5px;
+  margin-left: 2px;
+}
+
+.top-actions .btn {
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+.top-actions .icon-btn {
+  width: 27px;
+  height: 27px;
+}
+
+/* ---------- Navigation tabs ---------- */
+
+.navbar {
+  min-height: 36px;
+  padding: 0 14px;
+  gap: 10px;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tab {
+  position: relative;
+  padding: 6px 10px;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tab.on::after {
+  left: 10px;
+  right: 10px;
+  height: 2px;
+}
+
+.nav-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* ---------- Main content sizing ---------- */
+
+.main {
+  min-width: 0;
+}
+
+.page {
+  min-width: 0;
+}
+
+.page-head {
+  min-height: 30px;
+  gap: 10px;
+}
+
+.page-title {
+  font-size: 16px;
+}
+
+.page-summary {
+  font-size: 12px;
+}
+
+/* ---------- Science page scrolling ---------- */
+
+.main.main-science {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.main-science .page {
+  height: auto;
+  min-height: 100%;
+  gap: 9px;
+  overflow: visible;
+}
+
+/* ---------- BME680 live readings ---------- */
+
+.main-science .bme-panel {
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  gap: 5px;
+  overflow: visible;
+}
+
+.main-science .bme-panel .panel-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 19px;
+  margin: 0;
+}
+
+.main-science .bme-panel .panel-title {
+  font-size: 11px;
+}
+
+.main-science .bme-panel > div[style*="grid-template-columns"] {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: center;
+  justify-items: center;
+  gap: 10px !important;
+  padding: 6px 4px !important;
+  min-height: 0;
+}
+
+.main-science .bme-panel > div[style*="grid-template-columns"] > div {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.main-science .bme-panel .num {
+  display: block;
+  font-size: 17px !important;
+  line-height: 1.3;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.main-science .bme-panel .muted.small {
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+/* ---------- Mars atmospheric prediction ---------- */
+
+.main-science .mars-panel {
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  gap: 6px;
+  overflow: visible;
+}
+
+.main-science .mars-panel .panel-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 19px;
+  margin: 0;
+}
+
+.main-science .mars-panel .panel-title {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.main-science .mars-panel .tag {
+  font-size: 9px;
+}
+
+.main-science .mars-panel > div[style*="grid-template-columns"] {
+  display: grid;
+  gap: 8px !important;
+  padding: 6px 4px !important;
+  align-items: center;
+}
+
+.main-science .mars-panel > div[style*="grid-template-columns"] > div {
+  min-width: 0;
+}
+
+.main-science .mars-panel .num {
+  font-size: 13px !important;
+  line-height: 1.35;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.main-science .mars-panel .muted.small {
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.main-science .mars-panel > div[style*="border-top"] {
+  padding-top: 7px !important;
+}
+
+.main-science .mars-panel > div:last-child {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* ---------- Lower Science panels ---------- */
+
+.main-science .grid-sci {
+  flex: 1 0 auto;
+  min-height: 0;
+  margin-top: 0;
+  align-items: start;
+  gap: 9px;
+}
+
+.main-science .grid-sci > .col {
+  min-width: 0;
+  gap: 9px;
+}
+
+.main-science .grid-sci .panel {
+  min-width: 0;
+}
+
+/* ---------- Science tables ---------- */
+
+.main-science .table-wrap {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.main-science .table {
+  width: 100%;
+  font-size: 11px;
+}
+
+.main-science .table th {
+  padding: 6px 8px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.main-science .table td {
+  padding: 6px 8px;
+  vertical-align: middle;
+}
+
+.main-science .num-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- Smaller displays ---------- */
+
+@media (max-width: 1320px) {
+  .topbar {
+    gap: 8px;
+  }
+
+  .readouts {
+    gap: 11px;
+  }
+
+  .readout-val {
+    font-size: 14px;
+  }
+
+  .brand-mark {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .top-actions .btn {
+    padding: 5px 7px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .topbar,
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .readouts {
+    margin-left: 0;
+  }
+
+  .main.main-science {
+    overflow: visible;
+  }
+
+  .main-science .page {
+    height: auto;
+  }
+
+  .main-science .grid-sci {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    padding: 7px 10px;
+  }
+
+  .navbar {
+    padding: 0 8px;
+  }
+
+  .tabs {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .tab {
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+
+  .nav-meta {
+    font-size: 9px;
+  }
+
+  .main-science .bme-panel .num {
+    font-size: 14px !important;
+  }
+
+  .main-science .mars-panel > div[style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .readouts {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .main-science .bme-panel > div[style*="grid-template-columns"] {
+    gap: 4px !important;
+  }
+
+  .main-science .bme-panel .num {
+    font-size: 12px !important;
+  }
+}
+
+/* SCIENCE TAB — COMPACT, ALIGNED LAYOUT */
+.main.main-science {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 12px 16px 24px !important;
+}
+
+.main-science .page {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  height: auto !important;
+  min-height: 100%;
+  overflow: visible !important;
+  gap: 10px !important;
+}
+
+.main-science .bme-panel,
+.main-science .mars-panel {
+  width: 100%;
+  max-width: 100%;
+  padding: 13px 16px !important;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.main-science .bme-panel {
+  min-height: 125px;
+}
+
+.main-science .bme-panel .grid,
+.main-science .bme-panel .bme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+}
+
+.main-science .mars-panel {
+  min-height: 0;
+}
+
+.main-science .mars-panel .mars-metrics,
+.main-science .mars-panel .mars-clock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.main-science .page-grid.grid-sci {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
+  gap: 12px !important;
+  width: 100%;
+  align-items: start;
+  overflow: visible !important;
+}
+
+.main-science .page-grid.grid-sci .col {
+  min-width: 0;
+  overflow: visible !important;
+}
+
+.main-science .page-grid.grid-sci .panel {
+  margin-bottom: 10px;
+}
+
+.main-science .bme-panel .metric-value,
+.main-science .mars-panel .metric-value {
+  font-size: 19px;
+}
+
+.main-science .bme-panel .metric-label,
+.main-science .mars-panel .metric-label {
+  font-size: 11px;
+}
+
+@media (max-width: 850px) {
+  .main-science .page-grid.grid-sci {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .main-science .bme-panel .grid,
+  .main-science .bme-panel .bme-grid,
+  .main-science .mars-panel .mars-metrics,
+  .main-science .mars-panel .mars-clock-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* PEGASUS Science layout: compact panels and accessible lower sections */
+
+.main.main-science {
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.main-science .page {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow: visible !important;
+  gap: 9px !important;
+}
+
+.main-science .bme-panel,
+.main-science .mars-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.main-science .bme-panel {
+  padding: 9px 12px !important;
+}
+
+.main-science .mars-panel {
+  padding: 9px 12px !important;
+}
+
+.main-science .bme-panel .num,
+.main-science .mars-panel .num {
+  font-size: 18px !important;
+}
+
+.main-science .mars-clock-grid,
+.main-science .mars-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 9px 3px;
+}
+
+.main-science .mars-clock-value {
+  font-size: 20px !important;
+  font-weight: 600;
+}
+
+.main-science .mars-season-value {
+  font-size: 15px !important;
+  font-weight: 600;
+}
+
+.main-science .mars-metric-value {
+  font-size: 19px !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.main-science .mars-time-info,
+.main-science .mars-update-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  padding: 5px 3px;
+}
+
+.main-science .mars-prediction-divider {
+  border-top: 1px solid var(--border, rgba(128,128,128,.25));
+  padding-top: 8px;
+}
+
+.main-science .mars-section-label {
+  padding: 0 3px 5px;
+}
+
+.main-science .mars-disclaimer {
+  padding: 5px 3px 0;
+}
+
+.main-science .page-grid.grid-sci {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr) !important;
+  align-items: start !important;
+  gap: 10px !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+.main-science .page-grid.grid-sci > .col {
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+
+.main-science .page-grid.grid-sci .panel {
+  min-width: 0 !important;
+}
+
+@media (max-width: 900px) {
+  .main-science .page-grid.grid-sci {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-science .mars-clock-grid,
+  .main-science .mars-metrics-grid {
+    gap: 6px;
+  }
+
+  .main-science .mars-metric-value {
+    font-size: 15px !important;
+  }
+
+  .main-science .mars-clock-value {
+    font-size: 17px !important;
+  }
+
+  .main-science .mars-time-info,
+  .main-science .mars-update-info {
+    flex-direction: column;
+  }
+}
+
+
+/* PEGASUS Science tab: consistent width, alignment and spacing */
+.science-page {
+  width: min(100%, 1600px) !important;
+  max-width: 1600px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 12px 16px 24px !important;
+  box-sizing: border-box !important;
+  gap: 12px !important;
+}
+
+.science-page .bme-panel,
+.science-page .mars-panel {
+  width: 100% !important;
+  max-width: 1450px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+.science-page .bme-panel,
+.science-page .mars-panel {
+  padding: 10px 14px !important;
+}
+
+.science-page .mars-clock-grid,
+.science-page .mars-metrics-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+.science-page .page-grid.grid-sci {
+  width: 100% !important;
+  max-width: 1600px !important;
+  margin: 0 auto !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr) !important;
+  gap: 14px !important;
+  align-items: start !important;
+}
+
+.science-page .page-grid.grid-sci > .col {
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.science-page .panel {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.science-page .panel-head {
+  margin-bottom: 10px !important;
+}
+
+@media (max-width: 1000px) {
+  .science-page .page-grid.grid-sci {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 650px) {
+  .science-page {
+    padding: 8px !important;
+  }
+
+  .science-page .mars-clock-grid,
+  .science-page .mars-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+}
+
+/* PEGASUS Science: compact, no-page-scroll layout */
+.main:has(.science-page) {
+  min-height: 0 !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+.science-page {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: auto auto minmax(0, 1fr) !important;
+  grid-template-areas:
+    "heading heading"
+    "bme mars"
+    "lower lower" !important;
+  width: 100% !important;
+  max-width: 1600px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: 8px 12px !important;
+  gap: 8px 12px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.science-page > .page-head {
+  grid-area: heading;
+  margin: 0 !important;
+  padding: 0 0 5px !important;
+}
+
+.science-page > .bme-panel {
+  grid-area: bme;
+}
+
+.science-page > .mars-panel {
+  grid-area: mars;
+}
+
+.science-page > .page-grid.grid-sci {
+  grid-area: lower;
+  min-height: 0 !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+}
+
+.science-page .bme-panel,
+.science-page .mars-panel {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 8px 11px !important;
+  overflow: hidden !important;
+}
+
+.science-page .bme-panel .num,
+.science-page .mars-panel .num {
+  font-size: 17px !important;
+}
+
+.science-page .mars-clock-grid,
+.science-page .mars-metrics-grid {
+  gap: 8px !important;
+  padding: 6px 2px !important;
+}
+
+.science-page .mars-clock-value,
+.science-page .mars-metric-value {
+  font-size: 17px !important;
+}
+
+.science-page .mars-time-info,
+.science-page .mars-update-info {
+  padding: 3px 2px !important;
+  gap: 4px 8px !important;
+}
+
+.science-page .page-grid.grid-sci {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.9fr) !important;
+  gap: 9px !important;
+  align-items: stretch !important;
+}
+
+.science-page .page-grid.grid-sci > .col {
+  min-height: 0 !important;
+  height: 100% !important;
+  gap: 8px !important;
+  overflow: hidden !important;
+}
+
+.science-page .page-grid.grid-sci .panel {
+  min-width: 0 !important;
+  padding: 8px 10px !important;
+  margin: 0 !important;
+}
+
+.science-page .page-grid.grid-sci .panel-head {
+  margin-bottom: 6px !important;
+}
+
+.science-page .page-grid.grid-sci table {
+  font-size: 11px !important;
+}
+
+.science-page .page-grid.grid-sci th,
+.science-page .page-grid.grid-sci td {
+  padding: 4px 6px !important;
+}
+
+@media (max-width: 900px) {
+  .main:has(.science-page),
+  .science-page {
+    height: auto !important;
+    overflow-y: auto !important;
+  }
+
+  .science-page {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .science-page > .bme-panel,
+  .science-page > .mars-panel {
+    width: 100% !important;
+  }
+
+  .science-page .page-grid.grid-sci {
+    grid-template-columns: minmax(0, 1fr) !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .science-page .page-grid.grid-sci > .col {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+/* PEGASUS Science - final compact alignment */
+.main:has(.science-page) {
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.science-page {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: auto auto minmax(0, 1fr) !important;
+  grid-template-areas:
+    "heading heading"
+    "bme mars"
+    "lower lower" !important;
+  width: 100% !important;
+  max-width: 1700px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: 12px 18px 14px !important;
+  gap: 12px 16px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  align-content: stretch !important;
+}
+
+/* Heading */
+.science-page > .page-head {
+  grid-area: heading !important;
+  margin: 0 !important;
+  padding: 0 0 5px !important;
+  min-width: 0 !important;
+}
+
+/* Top sensor and Mars panels */
+.science-page > .bme-panel {
+  grid-area: bme !important;
+}
+
+.science-page > .mars-panel {
+  grid-area: mars !important;
+}
+
+.science-page > .bme-panel,
+.science-page > .mars-panel {
+  align-self: start !important;
+  height: fit-content !important;
+  min-height: 0 !important;
+  max-height: 260px !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+/* Compact BME680 values */
+.science-page .bme-panel .num {
+  font-size: 19px !important;
+}
+
+.science-page .bme-panel .panel-head {
+  margin-bottom: 8px !important;
+}
+
+/* Compact Mars information */
+.science-page .mars-clock-grid,
+.science-page .mars-metrics-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  padding: 7px 2px !important;
+}
+
+.science-page .mars-clock-value,
+.science-page .mars-metric-value {
+  font-size: 18px !important;
+}
+
+.science-page .mars-time-info {
+  padding: 3px 2px !important;
+}
+
+/* Lower panels */
+.science-page > .page-grid.grid-sci {
+  grid-area: lower !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+.science-page .page-grid.grid-sci > .col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-right: 3px !important;
+}
+
+.science-page .page-grid.grid-sci .panel {
+  flex-shrink: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  box-sizing: border-box !important;
+}
+
+.science-page .page-grid.grid-sci .panel-head {
+  margin-bottom: 8px !important;
+}
+
+.science-page .page-grid.grid-sci th,
+.science-page .page-grid.grid-sci td {
+  padding: 6px 8px !important;
+}
+
+/* Smaller screens */
+@media (max-width: 950px) {
+  .main:has(.science-page),
+  .science-page {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .science-page {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .science-page > .bme-panel,
+  .science-page > .mars-panel {
+    max-height: none !important;
+  }
+
+  .science-page > .page-grid.grid-sci {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .science-page .page-grid.grid-sci > .col {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+/* ==================================================
+   PEGASUS SCIENCE - FULL WIDTH ALIGNED DASHBOARD
+   ================================================== */
+
+.main:has(.science-page) {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.science-page {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 10px 16px 12px !important;
+  box-sizing: border-box !important;
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(235px, auto) minmax(0, 1fr) !important;
+
+  grid-template-areas:
+    "heading heading"
+    "bme mars"
+    "lower lower" !important;
+
+  gap: 10px 14px !important;
+  align-content: stretch !important;
+  overflow: hidden !important;
+}
+
+/* Page heading */
+.science-page > .page-head {
+  grid-area: heading !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 0 4px !important;
+}
+
+/* Top panels */
+.science-page > .bme-panel {
+  grid-area: bme !important;
+}
+
+.science-page > .mars-panel {
+  grid-area: mars !important;
+}
+
+.science-page > .bme-panel,
+.science-page > .mars-panel {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 235px !important;
+  height: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 12px 16px !important;
+  box-sizing: border-box !important;
+  align-self: stretch !important;
+  overflow: hidden !important;
+}
+
+/* Distribute BME680 content across the available panel */
+.science-page > .bme-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.science-page .bme-panel .num {
+  font-size: 21px !important;
+}
+
+.science-page .bme-panel .panel-head {
+  margin-bottom: 10px !important;
+}
+
+/* Mars model alignment */
+.science-page .mars-clock-grid,
+.science-page .mars-metrics-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  padding: 8px 2px !important;
+}
+
+.science-page .mars-clock-value,
+.science-page .mars-metric-value {
+  font-size: 19px !important;
+}
+
+.science-page .mars-time-info {
+  display: flex !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 6px 12px !important;
+  padding: 5px 2px !important;
+}
+
+/* Lower dashboard */
+.science-page > .page-grid.grid-sci {
+  grid-area: lower !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr) !important;
+  gap: 14px !important;
+
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+
+  align-items: stretch !important;
+  overflow: hidden !important;
+}
+
+.science-page .page-grid.grid-sci > .col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 0 3px 5px 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Consistent lower panel sizing */
+.science-page .page-grid.grid-sci .panel {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  box-sizing: border-box !important;
+}
+
+.science-page .page-grid.grid-sci .panel-head {
+  margin-bottom: 9px !important;
+}
+
+/* Tables */
+.science-page .page-grid.grid-sci table {
+  width: 100% !important;
+  table-layout: auto !important;
+}
+
+.science-page .page-grid.grid-sci th,
+.science-page .page-grid.grid-sci td {
+  padding: 7px 9px !important;
+  white-space: nowrap !important;
+}
+
+/* Responsive layout */
+@media (max-width: 950px) {
+  .main:has(.science-page),
+  .science-page {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .science-page {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .science-page > .bme-panel,
+  .science-page > .mars-panel {
+    height: auto !important;
+    min-height: 190px !important;
+  }
+
+  .science-page > .page-grid.grid-sci {
+    grid-template-columns: minmax(0, 1fr) !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .science-page .page-grid.grid-sci > .col {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .science-page {
+    padding: 8px !important;
+  }
+
+  .science-page .mars-clock-grid,
+  .science-page .mars-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ======================================================
+   PEGASUS SCIENCE - MAXIMUM SCREEN UTILISATION
+   ====================================================== */
+
+/* Remove excessive outer margins */
+.main:has(.science-page) {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Main dashboard grid */
+.science-page {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 5px 7px 8px !important;
+  box-sizing: border-box !important;
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: auto 215px minmax(0, 1fr) !important;
+
+  grid-template-areas:
+    "heading heading"
+    "bme mars"
+    "lower lower" !important;
+
+  gap: 8px 10px !important;
+  align-content: stretch !important;
+  overflow: hidden !important;
+}
+
+/* Heading */
+.science-page > .page-head {
+  grid-area: heading !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 0 3px !important;
+}
+
+/* Top panels */
+.science-page > .bme-panel {
+  grid-area: bme !important;
+}
+
+.science-page > .mars-panel {
+  grid-area: mars !important;
+}
+
+.science-page > .bme-panel,
+.science-page > .mars-panel {
+  width: 100% !important;
+  max-width: none !important;
+  height: 215px !important;
+  min-height: 0 !important;
+  max-height: 215px !important;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  align-self: stretch !important;
+}
+
+/* BME680: remove excess vertical distribution */
+.science-page > .bme-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+}
+
+.science-page .bme-panel .num {
+  font-size: 20px !important;
+}
+
+.science-page .bme-panel .panel-head {
+  margin-bottom: 5px !important;
+}
+
+/* Mars model */
+.science-page .mars-clock-grid,
+.science-page .mars-metrics-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  padding: 5px 2px !important;
+}
+
+.science-page .mars-clock-value,
+.science-page .mars-metric-value {
+  font-size: 18px !important;
+}
+
+.science-page .mars-time-info {
+  padding: 3px 2px !important;
+  gap: 4px 8px !important;
+}
+
+/* Lower dashboard gets all remaining screen height */
+.science-page > .page-grid.grid-sci {
+  grid-area: lower !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) !important;
+  gap: 10px !important;
+
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  align-items: stretch !important;
+}
+
+/* Left and right columns */
+.science-page .page-grid.grid-sci > .col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 0 3px 5px 0 !important;
+  box-sizing: border-box !important;
+  scrollbar-width: thin;
+}
+
+/* Lower panels use available width */
+.science-page .page-grid.grid-sci .panel {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  box-sizing: border-box !important;
+}
+
+.science-page .page-grid.grid-sci .panel-head {
+  margin-bottom: 6px !important;
+}
+
+/* Compact tables without hiding columns */
+.science-page .page-grid.grid-sci table {
+  width: 100% !important;
+  table-layout: auto !important;
+}
+
+.science-page .page-grid.grid-sci th,
+.science-page .page-grid.grid-sci td {
+  padding: 6px 8px !important;
+}
+
+/* Keep right-side controls usable */
+.science-page .page-grid.grid-sci select,
+.science-page .page-grid.grid-sci input {
+  max-width: 100% !important;
+}
+
+/* Responsive fallback */
+@media (max-width: 950px) {
+  .main:has(.science-page),
+  .science-page {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .science-page {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .science-page > .bme-panel,
+  .science-page > .mars-panel {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 190px !important;
+  }
+
+  .science-page > .page-grid.grid-sci {
+    grid-template-columns: minmax(0, 1fr) !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .science-page .page-grid.grid-sci > .col {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+/* ==========================================================
+   PEGASUS SCIENCE - FIXED WIDTH, COMPACT DASHBOARD
+   ========================================================== */
+
+/* Prevent horizontal overflow in the Science page */
+.main:has(.science-page) {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Main Science grid */
+.science-page {
+  display: grid !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+
+  margin: 0 !important;
+  padding: 5px 8px 8px !important;
+  box-sizing: border-box !important;
+
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: auto 175px minmax(0, 1fr) !important;
+
+  grid-template-areas:
+    "heading heading"
+    "bme mars"
+    "lower lower" !important;
+
+  gap: 8px 10px !important;
+  overflow: hidden !important;
+}
+
+/* All grid children must be allowed to shrink */
+.science-page,
+.science-page * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Heading */
+.science-page > .page-head {
+  grid-area: heading !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 0 2px !important;
+}
+
+/* Top panels: equal width and height */
+.science-page .bme-panel {
+  grid-area: bme !important;
+}
+
+.science-page .mars-panel {
+  grid-area: mars !important;
+}
+
+.science-page .bme-panel,
+.science-page .mars-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 175px !important;
+  min-height: 175px !important;
+  max-height: 175px !important;
+  margin: 0 !important;
+  padding: 9px 12px !important;
+  overflow: hidden !important;
+  align-self: stretch !important;
+}
+
+/* BME680: compact vertical spacing */
+.science-page .bme-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+}
+
+.science-page .bme-panel .num {
+  font-size: 19px !important;
+}
+
+.science-page .bme-panel .panel-head {
+  margin-bottom: 3px !important;
+}
+
+/* Mars clock and prediction metrics */
+.science-page .mars-clock-grid,
+.science-page .mars-metrics-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  padding: 4px 1px !important;
+}
+
+.science-page .mars-clock-value,
+.science-page .mars-metric-value {
+  font-size: 16px !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
+.science-page .mars-time-info {
+  display: flex !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 3px 8px !important;
+  padding: 3px 1px !important;
+  font-size: 11px !important;
+}
+
+/* Lower dashboard */
+.science-page > .page-grid.grid-sci {
+  grid-area: lower !important;
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+
+  margin: 0 !important;
+  gap: 10px !important;
+  overflow: hidden !important;
+}
+
+/* Left and right lower columns */
+.science-page .page-grid.grid-sci > .col {
+  display: flex !important;
+  flex-direction: column !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+
+  gap: 8px !important;
+  padding: 0 3px 4px 0 !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin !important;
+}
+
+/* Lower panels */
+.science-page .page-grid.grid-sci .panel {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex-shrink: 0 !important;
+
+  margin: 0 !important;
+  padding: 9px 11px !important;
+}
+
+/* Tables */
+.science-page .page-grid.grid-sci table {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: auto !important;
+}
+
+.science-page .page-grid.grid-sci th,
+.science-page .page-grid.grid-sci td {
+  padding: 5px 6px !important;
+}
+
+/* Avoid long text forcing panels wider */
+.science-page .page-grid.grid-sci td,
+.science-page .page-grid.grid-sci th {
+  overflow-wrap: anywhere;
+}
+
+/* Smaller screens */
+@media (max-width: 950px) {
+  .main:has(.science-page),
+  .science-page {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .science-page {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .science-page .bme-panel,
+  .science-page .mars-panel {
+    height: auto !important;
+    min-height: 170px !important;
+    max-height: none !important;
+  }
+
+  .science-page > .page-grid.grid-sci {
+    grid-template-columns: minmax(0, 1fr) !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .science-page .page-grid.grid-sci > .col {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+/* PEGASUS header icon controls */
+.topbar .icon-btn {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 36px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--border, #303b49) !important;
+  background: var(--surface, #151e29) !important;
+  color: var(--text, #e8edf4) !important;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.topbar .icon-btn:hover {
+  background: var(--surface-2, #202c3a) !important;
+  border-color: var(--accent, #5b9cff) !important;
+}
+
+.topbar .icon-btn:active {
+  transform: scale(.95);
+}
+
+.topbar .icon-btn:focus-visible {
+  outline: 2px solid var(--accent, #5b9cff);
+  outline-offset: 2px;
+}
+
+.topbar .icon-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.topbar .timer-btn {
+  font-size: 0 !important;
+}
+
+.topbar .top-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 9px !important;
+  flex-shrink: 0;
+}
+
+.topbar .mclock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.topbar .mclock-time {
+  min-width: 62px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+  .topbar {
+    gap: 9px !important;
+  }
+
+  .topbar .readouts {
+    gap: 12px !important;
+  }
+
+  .topbar .top-actions {
+    gap: 6px !important;
+  }
+}
+
+/* FINAL HEADER CONTROL ALIGNMENT */
+.topbar .seg-mission button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 32px;
+  white-space: nowrap;
+}
+
+.topbar .seg-mission button svg {
+  display: none !important;
+}
+
+.topbar .top-actions .icon-btn {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+.topbar .top-actions .icon-btn svg {
+  width: 19px !important;
+  height: 19px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block !important;
+}
+
+
+/* ==========================================
+   PEGASUS — BME680 ROUNDED SENSOR TILES
+   ========================================== */
+
+/* Keep the three sensor readings evenly spaced */
+.main-science .bme-panel > div[style*="grid-template-columns"] {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  padding: 14px 10px !important;
+  align-items: stretch !important;
+}
+
+/* Individual temperature, humidity and pressure tiles */
+.main-science .bme-panel > div[style*="grid-template-columns"] > div {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  min-height: 112px !important;
+  padding: 17px 12px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+
+  background: #171b22 !important;
+  border: 1px solid #303946 !important;
+  border-radius: 15px !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.025),
+    0 3px 10px rgba(0,0,0,0.12) !important;
+
+  transition: border-color .18s ease, background .18s ease !important;
+}
+
+/* Subtle hover matching the PEGASUS interface */
+.main-science .bme-panel > div[style*="grid-template-columns"] > div:hover {
+  background: #1b222c !important;
+  border-color: #46566a !important;
+}
+
+/* Sensor labels */
+.main-science .bme-panel > div[style*="grid-template-columns"] > div > :first-child {
+  color: #8995a5 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: .025em;
+  text-align: center !important;
+}
+
+/* Sensor values */
+.main-science .bme-panel > div[style*="grid-template-columns"] .num {
+  color: #edf2f8 !important;
+  font-size: 23px !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+/* Preserve the panel's original header and footer */
+.main-science .bme-panel .panel-hdr {
+  margin-bottom: 5px;
+}
+
+@media (max-width: 700px) {
+  .main-science .bme-panel > div[style*="grid-template-columns"] {
+    gap: 8px !important;
+    padding: 10px 2px !important;
+  }
+
+  .main-science .bme-panel > div[style*="grid-template-columns"] > div {
+    min-height: 90px !important;
+    padding: 12px 5px !important;
+    border-radius: 12px !important;
+  }
+
+  .main-science .bme-panel > div[style*="grid-template-columns"] .num {
+    font-size: 17px !important;
+  }
+}
+
+
+/* ==========================================
+   BME680 — FINAL OVERLAP AND ALIGNMENT FIX
+   ========================================== */
+
+.main-science .bme-panel {
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 12px 14px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: visible !important;
+}
+
+/* Sensor readings: dedicated grid row */
+.main-science .bme-panel > div[style*="grid-template-columns"] {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  padding: 12px 4px 8px !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+}
+
+/* Three equal-height sensor tiles */
+.main-science .bme-panel > div[style*="grid-template-columns"] > div {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 108px !important;
+  min-height: 108px !important;
+  max-height: 108px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+
+  padding: 12px 8px !important;
+  margin: 0 !important;
+
+  background: #171b23 !important;
+  border: 1px solid #343e4c !important;
+  border-radius: 13px !important;
+  text-align: center !important;
+}
+
+/* Labels */
+.main-science .bme-panel > div[style*="grid-template-columns"] .muted.small {
+  display: block !important;
+  margin: 0 !important;
+  color: #929eae !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  text-align: center !important;
+}
+
+/* Values */
+.main-science .bme-panel > div[style*="grid-template-columns"] .num {
+  display: block !important;
+  margin: 0 !important;
+  color: #edf2f8 !important;
+  font-size: clamp(17px, 1.6vw, 23px) !important;
+  line-height: 1.25 !important;
+  font-weight: 650 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+/* Footer: separate row below all three tiles */
+.main-science .bme-panel > div[style*="space-between"] {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+
+  gap: 6px 16px !important;
+  min-height: 25px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 5px 4px 2px !important;
+
+  color: #8995a5 !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+
+/* Prevent footer text from overlapping */
+.main-science .bme-panel > div[style*="space-between"] span {
+  position: static !important;
+  display: block !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  white-space: normal !important;
+}
+
+/* Smaller screens */
+@media (max-width: 650px) {
+  .main-science .bme-panel > div[style*="grid-template-columns"] {
+    gap: 7px !important;
+  }
+
+  .main-science .bme-panel > div[style*="grid-template-columns"] > div {
+    height: 92px !important;
+    min-height: 92px !important;
+    max-height: 92px !important;
+    padding: 8px 4px !important;
+    border-radius: 10px !important;
+  }
+
+  .main-science .bme-panel > div[style*="grid-template-columns"] .num {
+    font-size: 16px !important;
+  }
+
+  .main-science .bme-panel > div[style*="space-between"] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+}
+
+
+/* BME680 source indicator — inside live sensor panel */
+.main-science .bme-panel > div[style*="space-between"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin-top: 5px !important;
+  padding: 9px 10px !important;
+  border-top: 1px solid #303946 !important;
+  border-radius: 0 0 8px 8px !important;
+  background: #141820 !important;
+  color: #a1adbd !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+
+.main-science .bme-panel > div[style*="space-between"] span {
+  display: inline-block !important;
+  position: static !important;
+  color: #a1adbd !important;
+  white-space: normal !important;
+}
+
+
+/* BME680: keep all content within the sensor panel */
+.main-science .bme-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  padding: 10px 14px 8px !important;
+  gap: 0 !important;
+}
+
+/* Move the three rounded tiles higher */
+.main-science .bme-panel > div[style*="grid-template-columns"] {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  padding: 5px 4px 7px !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+/* Compact, equal sensor tiles */
+.main-science .bme-panel > div[style*="grid-template-columns"] > div {
+  box-sizing: border-box !important;
+  height: 92px !important;
+  min-height: 92px !important;
+  max-height: 92px !important;
+  margin: 0 !important;
+  padding: 9px 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 7px !important;
+  text-align: center !important;
+  border-radius: 13px !important;
+}
+
+/* Keep footer inside panel, without a colored strip */
+.main-science .bme-panel > div[style*="space-between"] {
+  position: static !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 24px !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 4px 12px !important;
+  margin: 0 !important;
+  padding: 5px 4px 2px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+
+/* Source and update text: neutral, not color-coded */
+.main-science .bme-panel > div[style*="space-between"] span {
+  position: static !important;
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  background: transparent !important;
+  white-space: normal !important;
+}
+
+/* Keep values readable */
+.main-science .bme-panel > div[style*="grid-template-columns"] .num {
+  margin: 0 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+/* Narrow screens */
+@media (max-width: 650px) {
+  .main-science .bme-panel > div[style*="grid-template-columns"] {
+    gap: 7px !important;
+  }
+
+  .main-science .bme-panel > div[style*="grid-template-columns"] > div {
+    height: 82px !important;
+    min-height: 82px !important;
+    max-height: 82px !important;
+  }
+
+  .main-science .bme-panel > div[style*="space-between"] {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+}
+

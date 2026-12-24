@@ -133,4 +133,13 @@ export const PRESENTATION_ITEMS: Record<MissionType, string[]> = {
     'Lessons learned',
   ],
 };
-
+export const KEY_RULES: { ref: string; text: string }[] = [
+  { ref: '§1.8', text: 'Maximum flight altitude is 25 ft AGL.' },
+  { ref: '§1.8', text: 'Maximum distance from base station is 500 m.' },
+  { ref: '§2.2', text: 'Maximum permitted drone weight is 2 kg.' },
+  { ref: '§2.3', text: 'Base antenna height must not exceed 3 m.' },
+  { ref: '§3.0', text: 'Mission setup time is limited to 10 minutes.' },
+  { ref: '§3.1', text: 'Maximum of one intervention is permitted.' },
+  { ref: '§3.2', text: 'Science mission duration is 10 minutes.' },
+  { ref: '§3.3', text: 'Technology mission duration is 15 minutes.' },
+];

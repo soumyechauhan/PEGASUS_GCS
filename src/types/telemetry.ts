@@ -126,3 +126,12 @@ export interface SettingsState {
   staleThresholdMs: number;
   reducedMotion: boolean;
 }
+
+export interface EnvironmentSensorReading {
+  type: 'environment';
+  timestamp: number;
+  source: 'REAL';
+  tempC: number;
+  humidityPct: number;
+  pressureHpa: number;
+}

@@ -140,3 +140,71 @@ export class WebSocketTelemetryAdapter implements TelemetrySourceAdapter {
     this.ws = null;
   }
 }
+
+import type { EnvironmentSensorReading } from '../types/telemetry';
+
+export class EnvironmentSensorAdapter {
+  private ws: WebSocket | null = null;
+  private stopped = false;
+  private retryMs = 1000;
+  private retryTimer: number | null = null;
+
+  constructor(private url: string) {}
+
+  start(onReading: (reading: EnvironmentSensorReading) => void): void {
+    this.stopped = false;
+
+    const connect = () => {
+      if (this.stopped) return;
+
+      this.ws = new WebSocket(this.url);
+
+      this.ws.onopen = () => {
+        this.retryMs = 1000;
+      };
+
+      this.ws.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+
+          if (
+            data.type === 'environment' &&
+            data.source === 'REAL' &&
+            Number.isFinite(data.tempC) &&
+            Number.isFinite(data.humidityPct) &&
+            Number.isFinite(data.pressureHpa)
+          ) {
+            onReading(data as EnvironmentSensorReading);
+          }
+        } catch {
+          // Ignore invalid packets.
+        }
+      };
+
+      this.ws.onclose = () => {
+        if (!this.stopped) {
+          this.retryTimer = window.setTimeout(connect, this.retryMs);
+          this.retryMs = Math.min(this.retryMs * 2, 16000);
+        }
+      };
+
+      this.ws.onerror = () => {
+        this.ws?.close();
+      };
+    };
+
+    connect();
+  }
+
+  stop(): void {
+    this.stopped = true;
+
+    if (this.retryTimer !== null) {
+      window.clearTimeout(this.retryTimer);
+      this.retryTimer = null;
+    }
+
+    this.ws?.close();
+    this.ws = null;
+  }
+}

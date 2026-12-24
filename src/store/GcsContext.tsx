@@ -1,7 +1,18 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+
 import {
   AlertEvent,
   CapturedMedia,
+  EnvironmentSensorReading,
   ManualWaypoint,
   MissionPhase,
   MissionType,
@@ -14,8 +25,21 @@ import {
   ZoneState,
   ZoneTargetFt,
 } from '../types/telemetry';
-import { SimulatorTelemetryAdapter, WebSocketTelemetryAdapter } from '../data/telemetryClient';
-import { INITIAL_WAYPOINTS, INITIAL_ZONES, ISDC_RULES, TechTaskId, phaseDurationSec } from '../data/rulebook';
+
+import {
+  EnvironmentSensorAdapter,
+  SimulatorTelemetryAdapter,
+  WebSocketTelemetryAdapter,
+} from '../data/telemetryClient';
+
+import {
+  INITIAL_WAYPOINTS,
+  INITIAL_ZONES,
+  ISDC_RULES,
+  TechTaskId,
+  phaseDurationSec,
+} from '../data/rulebook';
+
 import { beep } from '../utils/audio';
 
 const DEFAULT_SETTINGS: SettingsState = {
@@ -68,7 +92,13 @@ const INITIAL_FRAME: TelemetryFrame = {
   tempC: 22.2,
   humidityPct: 34.0,
   pressureHpa: 1008.4,
-  ages: { fcMs: 1, lidarMs: 75, gpsMs: 1, envMs: 200, batMs: 1 },
+  ages: {
+    fcMs: 1,
+    lidarMs: 75,
+    gpsMs: 1,
+    envMs: 200,
+    batMs: 1,
+  },
 };
 
 export type AltStatus = 'nominal' | 'warning' | 'critical';
@@ -76,30 +106,55 @@ export type AltStatus = 'nominal' | 'warning' | 'critical';
 interface GcsContextValue {
   activeTab: TabId;
   setActiveTab: (t: TabId) => void;
+
   missionType: MissionType;
   setMissionType: (m: MissionType) => void;
+
   telemetry: TelemetryFrame;
   history: TelemetryFrame[];
   isStale: boolean;
+
+  // Independent environmental sensor
+  environmentReading: EnvironmentSensorReading | null;
+  environmentStale: boolean;
+
   altStatus: AltStatus;
   distStatus: AltStatus;
+
   scienceSamples: ScienceSample[];
   alerts: AlertEvent[];
   media: CapturedMedia[];
+
   waypoints: ManualWaypoint[];
   addWaypoint: (label: string, lat: number, lon: number) => void;
+
   settings: SettingsState;
   updateSettings: (patch: Partial<SettingsState>) => void;
+
   settingsOpen: boolean;
   setSettingsOpen: (v: boolean) => void;
+
+  // Help overlay
+  helpOpen: boolean;
+  setHelpOpen: (v: boolean) => void;
+
   replayIndex: number;
   setReplayIndex: (idx: number) => void;
+
   isPlayingReplay: boolean;
   setIsPlayingReplay: (v: boolean) => void;
+
   capturePhoto: (label?: string) => void;
   toggleRecording: () => void;
   isRecording: boolean;
-  addAlert: (level: AlertEvent['level'], category: AlertEvent['category'], message: string, toast?: boolean) => void;
+
+  addAlert: (
+    level: AlertEvent['level'],
+    category: AlertEvent['category'],
+    message: string,
+    toast?: boolean
+  ) => void;
+
   // Mission clock
   phase: MissionPhase;
   setPhase: (p: MissionPhase) => void;
@@ -107,6 +162,7 @@ interface GcsContextValue {
   clockRunning: boolean;
   toggleClock: () => void;
   resetClock: () => void;
+
   // Science zones
   zones: ZoneState[];
   activeZoneId: string;
@@ -114,19 +170,24 @@ interface GcsContextValue {
   setZoneTarget: (id: string, ft: ZoneTargetFt) => void;
   recordZoneCentre: (id?: string) => void;
   logSample: () => void;
+
   deploySite: string;
   setDeploySite: (id: string) => void;
   releaseMethod: string;
   setReleaseMethod: (m: string) => void;
+
   payload: PayloadState;
   advancePayload: () => void;
   resetPayload: () => void;
+
   // Technology mission
   techDone: Record<TechTaskId, boolean>;
   toggleTechTask: (id: TechTaskId) => void;
+
   // Interventions
   interventions: number;
   requestIntervention: () => void;
+
   // Toasts
   toasts: Toast[];
   dismissToast: (id: string) => void;
@@ -137,7 +198,17 @@ const GcsContext = createContext<GcsContextValue | null>(null);
 function seedSamples(): ScienceSample[] {
   const z1 = INITIAL_WAYPOINTS[1];
   const z2 = INITIAL_WAYPOINTS[2];
-  const mk = (id: string, ago: number, zoneId: string, wp: ManualWaypoint, alt: number, t: number, h: number, p: number): ScienceSample => ({
+
+  const mk = (
+    id: string,
+    ago: number,
+    zoneId: string,
+    wp: ManualWaypoint,
+    alt: number,
+    t: number,
+    h: number,
+    p: number
+  ): ScienceSample => ({
     id,
     timestamp: Date.now() - ago,
     zoneId,
@@ -150,6 +221,7 @@ function seedSamples(): ScienceSample[] {
     source: 'SIM',
     sensorId: 'ENV-DEMO-01',
   });
+
   return [
     mk('SMP-01', 18000, 'Z1', z1, 10.2, 22.1, 34.2, 1008.5),
     mk('SMP-02', 10000, 'Z1', z1, 10.1, 22.2, 34.0, 1008.4),
@@ -160,138 +232,295 @@ function seedSamples(): ScienceSample[] {
 const loadSettings = (): SettingsState => {
   try {
     const saved = localStorage.getItem('pegasus_gcs_settings_v3');
-    return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : DEFAULT_SETTINGS;
+
+    return saved
+      ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) }
+      : DEFAULT_SETTINGS;
   } catch {
     return DEFAULT_SETTINGS;
   }
 };
 
-export const GcsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const GcsProvider: React.FC<{
+  children: React.ReactNode;
+}> = ({ children }) => {
   const [activeTab, setActiveTab] = useState<TabId>('flight');
-  const [missionType, setMissionTypeState] = useState<MissionType>('science');
-  const [telemetry, setTelemetry] = useState<TelemetryFrame>(INITIAL_FRAME);
+
+  const [missionType, setMissionTypeState] =
+    useState<MissionType>('science');
+
+  const [telemetry, setTelemetry] =
+    useState<TelemetryFrame>(INITIAL_FRAME);
+
   const [history, setHistory] = useState<TelemetryFrame[]>([]);
-  const [scienceSamples, setScienceSamples] = useState<ScienceSample[]>(seedSamples);
+
+  const [scienceSamples, setScienceSamples] =
+    useState<ScienceSample[]>(seedSamples);
+
+  // Independent BME680 sensor reading.
+  const [environmentReading, setEnvironmentReading] =
+    useState<EnvironmentSensorReading | null>(null);
+
   const [alerts, setAlerts] = useState<AlertEvent[]>([
-    { id: 'ALT-INIT-02', timestamp: Date.now() - 6000, level: 'normal', category: 'GPS', message: '3D RTK-FLOAT lock acquired (14 sats)' },
-    { id: 'ALT-INIT-01', timestamp: Date.now() - 12000, level: 'normal', category: 'LINK', message: 'Telemetry stream initialised (SIM · 4 Hz)' },
+    {
+      id: 'ALT-INIT-02',
+      timestamp: Date.now() - 6000,
+      level: 'normal',
+      category: 'GPS',
+      message: '3D RTK-FLOAT lock acquired (14 sats)',
+    },
+    {
+      id: 'ALT-INIT-01',
+      timestamp: Date.now() - 12000,
+      level: 'normal',
+      category: 'LINK',
+      message: 'Telemetry stream initialised (SIM · 4 Hz)',
+    },
   ]);
+
   const [media, setMedia] = useState<CapturedMedia[]>([]);
-  const [waypoints, setWaypoints] = useState<ManualWaypoint[]>(INITIAL_WAYPOINTS);
-  const [settings, setSettings] = useState<SettingsState>(loadSettings);
+
+  const [waypoints, setWaypoints] =
+    useState<ManualWaypoint[]>(INITIAL_WAYPOINTS);
+
+  const [settings, setSettings] =
+    useState<SettingsState>(loadSettings);
+
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  // Help overlay
+  const [helpOpen, setHelpOpen] = useState(false);
+
   const [replayIndex, setReplayIndex] = useState(0);
+
   const [isPlayingReplay, setIsPlayingReplay] = useState(false);
+
   const [isRecording, setIsRecording] = useState(false);
+
   const [now, setNow] = useState(Date.now());
 
-  const [phase, setPhaseState] = useState<MissionPhase>('mission');
-  const [remainingSec, setRemainingSec] = useState(phaseDurationSec('mission', 'science'));
+  const [phase, setPhaseState] =
+    useState<MissionPhase>('mission');
+
+  const [remainingSec, setRemainingSec] =
+    useState(phaseDurationSec('mission', 'science'));
+
   const [clockRunning, setClockRunning] = useState(false);
 
   const [zones, setZones] = useState<ZoneState[]>(INITIAL_ZONES);
+
   const [activeZoneId, setActiveZoneId] = useState('Z1');
+
   const [deploySite, setDeploySite] = useState('Z1');
-  const [releaseMethod, setReleaseMethod] = useState('Controlled hover release');
-  const [payload, setPayload] = useState<PayloadState>('SECURED');
-  const [techDone, setTechDone] = useState<Record<TechTaskId, boolean>>({
-    locate: true,
-    before: true,
-    clean: false,
-    after: false,
-    survey: false,
-    land: false,
-  });
+
+  const [releaseMethod, setReleaseMethod] =
+    useState('Controlled hover release');
+
+  const [payload, setPayload] =
+    useState<PayloadState>('SECURED');
+
+  const [techDone, setTechDone] =
+    useState<Record<TechTaskId, boolean>>({
+      locate: true,
+      before: true,
+      clean: false,
+      after: false,
+      survey: false,
+      land: false,
+    });
+
   const [interventions, setInterventions] = useState(0);
+
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   const telemetryRef = useRef(telemetry);
   telemetryRef.current = telemetry;
 
-  const dismissToast = useCallback((id: string) => setToasts((t) => t.filter((x) => x.id !== id)), []);
+  const environmentReadingRef = useRef(environmentReading);
+  environmentReadingRef.current = environmentReading;
 
-  const pushToast = useCallback((level: AlertEvent['level'], message: string) => {
-    const id = `T-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    setToasts((prev) => [...prev.slice(-1), { id, level, message }]);
-    window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), level === 'critical' ? 6000 : 2200);
-  }, []);
+  const dismissToast = useCallback(
+    (id: string) => {
+      setToasts((t) => t.filter((x) => x.id !== id));
+    },
+    []
+  );
+
+  const pushToast = useCallback(
+    (level: AlertEvent['level'], message: string) => {
+      const id = `T-${Date.now()}-${Math.random()
+        .toString(36)
+        .slice(2, 6)}`;
+
+      setToasts((prev) => [
+        ...prev.slice(-1),
+        { id, level, message },
+      ]);
+
+      window.setTimeout(
+        () => setToasts((t) => t.filter((x) => x.id !== id)),
+        level === 'critical' ? 6000 : 2200
+      );
+    },
+    []
+  );
 
   const addAlert = useCallback(
-    (level: AlertEvent['level'], category: AlertEvent['category'], message: string, toast = true) => {
+    (
+      level: AlertEvent['level'],
+      category: AlertEvent['category'],
+      message: string,
+      toast = true
+    ) => {
       setAlerts((prev) => [
-        { id: `ALT-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, timestamp: Date.now(), level, category, message },
+        {
+          id: `ALT-${Date.now()}-${Math.random()
+            .toString(36)
+            .slice(2, 5)}`,
+          timestamp: Date.now(),
+          level,
+          category,
+          message,
+        },
         ...prev.slice(0, 199),
       ]);
+
       if (toast) pushToast(level, message);
     },
     [pushToast]
   );
 
+  // Persist settings
   useEffect(() => {
     try {
-      localStorage.setItem('pegasus_gcs_settings_v3', JSON.stringify(settings));
+      localStorage.setItem(
+        'pegasus_gcs_settings_v3',
+        JSON.stringify(settings)
+      );
     } catch {
-      // ignore storage errors
+      // Ignore storage errors.
     }
-    document.documentElement.dataset.reducedMotion = String(settings.reducedMotion);
+
+    document.documentElement.dataset.reducedMotion =
+      String(settings.reducedMotion);
   }, [settings]);
 
-  // Telemetry source
+  // Main flight telemetry source
   const playingRef = useRef(isPlayingReplay);
   playingRef.current = isPlayingReplay;
+
   useEffect(() => {
     if (settings.dataSource === 'replay') return;
+
     const adapter =
-      settings.dataSource === 'websocket' ? new WebSocketTelemetryAdapter(settings.wsUrl) : new SimulatorTelemetryAdapter();
+      settings.dataSource === 'websocket'
+        ? new WebSocketTelemetryAdapter(settings.wsUrl)
+        : new SimulatorTelemetryAdapter();
 
     adapter.start((frame) => {
       setTelemetry(frame);
+
       setHistory((prev) => {
         const next = [...prev.slice(-599), frame];
-        if (!playingRef.current) setReplayIndex(next.length - 1);
+
+        if (!playingRef.current) {
+          setReplayIndex(next.length - 1);
+        }
+
         return next;
       });
     });
+
     return () => adapter.stop();
   }, [settings.dataSource, settings.wsUrl]);
 
+  // Independent BME680 environmental sensor connection.
+  // Does not replace or modify flight telemetry.
+  useEffect(() => {
+    const adapter = new EnvironmentSensorAdapter(
+      'ws://127.0.0.1:8765/ws/sensors'
+    );
+
+    adapter.start((reading) => {
+      setEnvironmentReading(reading);
+    });
+
+    return () => adapter.stop();
+  }, []);
+
   // Heartbeat for stale-data detection
   useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 500);
+    const id = window.setInterval(
+      () => setNow(Date.now()),
+      500
+    );
+
     return () => window.clearInterval(id);
   }, []);
 
   // Replay playback
   useEffect(() => {
     if (!isPlayingReplay) return;
+
     const id = window.setInterval(() => {
       setReplayIndex((idx) => {
         if (idx >= history.length - 1) {
           setIsPlayingReplay(false);
           return history.length - 1;
         }
+
         return idx + 1;
       });
     }, 200);
+
     return () => window.clearInterval(id);
   }, [isPlayingReplay, history.length]);
 
   // Mission clock
   useEffect(() => {
     if (!clockRunning) return;
-    const id = window.setInterval(() => setRemainingSec((s) => Math.max(0, s - 1)), 1000);
+
+    const id = window.setInterval(
+      () => setRemainingSec((s) => Math.max(0, s - 1)),
+      1000
+    );
+
     return () => window.clearInterval(id);
   }, [clockRunning]);
 
   useEffect(() => {
     if (!clockRunning) return;
-    if (remainingSec === 60) addAlert('warning', 'MISSION', `1 minute left in ${phase.toUpperCase()}`);
+
+    if (remainingSec === 60) {
+      addAlert(
+        'warning',
+        'MISSION',
+        `1 minute left in ${phase.toUpperCase()}`
+      );
+    }
+
     if (remainingSec === 0) {
       setClockRunning(false);
-      addAlert('critical', 'MISSION', phase === 'mission' ? 'Mission time over — switch radios off' : `${phase.toUpperCase()} time over`);
-      if (settings.audioEnabled) beep(440, 0.6);
+
+      addAlert(
+        'critical',
+        'MISSION',
+        phase === 'mission'
+          ? 'Mission time over — switch radios off'
+          : `${phase.toUpperCase()} time over`
+      );
+
+      if (settings.audioEnabled) {
+        beep(440, 0.6);
+      }
     }
-  }, [remainingSec, clockRunning, phase, addAlert, settings.audioEnabled]);
+  }, [
+    remainingSec,
+    clockRunning,
+    phase,
+    addAlert,
+    settings.audioEnabled,
+  ]);
 
   const setPhase = useCallback(
     (p: MissionPhase) => {
@@ -311,56 +540,146 @@ export const GcsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [phase]
   );
 
-  const toggleClock = useCallback(() => setClockRunning((r) => !r), []);
+  const toggleClock = useCallback(
+    () => setClockRunning((r) => !r),
+    []
+  );
+
   const resetClock = useCallback(() => {
     setClockRunning(false);
     setRemainingSec(phaseDurationSec(phase, missionType));
   }, [phase, missionType]);
 
-  // Limit monitoring with edge-triggered alerts
+  // Limit monitoring
   const altStatus: AltStatus =
-    telemetry.altitudeAglFt >= settings.altCritFt ? 'critical' : telemetry.altitudeAglFt >= settings.altWarnFt ? 'warning' : 'nominal';
+    telemetry.altitudeAglFt >= settings.altCritFt
+      ? 'critical'
+      : telemetry.altitudeAglFt >= settings.altWarnFt
+        ? 'warning'
+        : 'nominal';
+
   const distStatus: AltStatus =
-    telemetry.baseDistanceM >= settings.distCritM ? 'critical' : telemetry.baseDistanceM >= settings.distWarnM ? 'warning' : 'nominal';
+    telemetry.baseDistanceM >= settings.distCritM
+      ? 'critical'
+      : telemetry.baseDistanceM >= settings.distWarnM
+        ? 'warning'
+        : 'nominal';
 
   const prevAlt = useRef<AltStatus>('nominal');
+
   useEffect(() => {
     if (altStatus !== prevAlt.current) {
-      if (altStatus === 'critical') addAlert('critical', 'LIMIT', `ALTITUDE ${telemetry.altitudeAglFt.toFixed(1)} ft — over the 25 ft disqualification limit`);
-      else if (altStatus === 'warning') addAlert('warning', 'LIMIT', `Altitude ${telemetry.altitudeAglFt.toFixed(1)} ft — approaching 25 ft limit`);
-      if (altStatus !== 'nominal' && settings.audioEnabled) beep(altStatus === 'critical' ? 880 : 660, 0.25);
+      if (altStatus === 'critical') {
+        addAlert(
+          'critical',
+          'LIMIT',
+          `ALTITUDE ${telemetry.altitudeAglFt.toFixed(1)} ft — over the 25 ft disqualification limit`
+        );
+      } else if (altStatus === 'warning') {
+        addAlert(
+          'warning',
+          'LIMIT',
+          `Altitude ${telemetry.altitudeAglFt.toFixed(1)} ft — approaching 25 ft limit`
+        );
+      }
+
+      if (
+        altStatus !== 'nominal' &&
+        settings.audioEnabled
+      ) {
+        beep(
+          altStatus === 'critical' ? 880 : 660,
+          0.25
+        );
+      }
+
       prevAlt.current = altStatus;
     }
-  }, [altStatus, telemetry.altitudeAglFt, addAlert, settings.audioEnabled]);
+  }, [
+    altStatus,
+    telemetry.altitudeAglFt,
+    addAlert,
+    settings.audioEnabled,
+  ]);
 
   const prevDist = useRef<AltStatus>('nominal');
+
   useEffect(() => {
     if (distStatus !== prevDist.current) {
-      if (distStatus !== 'nominal')
-        addAlert(distStatus === 'critical' ? 'critical' : 'warning', 'LIMIT', `Base distance ${telemetry.baseDistanceM.toFixed(0)} m — limit is 500 m`);
+      if (distStatus !== 'nominal') {
+        addAlert(
+          distStatus === 'critical' ? 'critical' : 'warning',
+          'LIMIT',
+          `Base distance ${telemetry.baseDistanceM.toFixed(0)} m — limit is 500 m`
+        );
+      }
+
       prevDist.current = distStatus;
     }
-  }, [distStatus, telemetry.baseDistanceM, addAlert]);
+  }, [
+    distStatus,
+    telemetry.baseDistanceM,
+    addAlert,
+  ]);
 
-  const isStale = now - telemetry.timestamp > settings.staleThresholdMs && !isPlayingReplay;
+  // Flight telemetry freshness
+  const isStale =
+    now - telemetry.timestamp > settings.staleThresholdMs &&
+    !isPlayingReplay;
+
+  // BME680 freshness: 3-second threshold
+  const environmentStale =
+    environmentReading === null ||
+    now - environmentReading.timestamp > 3000;
+
   const prevStale = useRef(false);
+
   useEffect(() => {
     if (isStale !== prevStale.current) {
-      addAlert(isStale ? 'critical' : 'normal', 'STALE', isStale ? 'Telemetry stale — no packets received' : 'Telemetry restored');
+      addAlert(
+        isStale ? 'critical' : 'normal',
+        'STALE',
+        isStale
+          ? 'Telemetry stale — no packets received'
+          : 'Telemetry restored'
+      );
+
       prevStale.current = isStale;
     }
   }, [isStale, addAlert]);
 
-  const addWaypoint = (label: string, lat: number, lon: number) => {
+  // Waypoints
+  const addWaypoint = (
+    label: string,
+    lat: number,
+    lon: number
+  ) => {
     if (!label.trim()) return;
-    setWaypoints((prev) => [...prev, { id: `WP-${Date.now()}`, label: label.trim(), lat, lon }]);
-    addAlert('normal', 'MISSION', `Added manual reference waypoint "${label.trim()}"`);
+
+    setWaypoints((prev) => [
+      ...prev,
+      {
+        id: `WP-${Date.now()}`,
+        label: label.trim(),
+        lat,
+        lon,
+      },
+    ]);
+
+    addAlert(
+      'normal',
+      'MISSION',
+      `Added manual reference waypoint "${label.trim()}"`
+    );
   };
 
-  const zoneForCapture = missionType === 'science' ? activeZoneId : 'PANEL';
+  const zoneForCapture =
+    missionType === 'science' ? activeZoneId : 'PANEL';
 
+  // Capture photo
   const capturePhoto = (label?: string) => {
     const t = telemetryRef.current;
+
     setMedia((prev) => {
       const entry: CapturedMedia = {
         id: `EV-${String(prev.length + 1).padStart(3, '0')}`,
@@ -373,13 +692,45 @@ export const GcsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         lon: t.lon,
         source: t.source,
       };
+
       return [entry, ...prev];
     });
-    addAlert('normal', 'MISSION', `Photo captured · ${zoneForCapture} · ${t.altitudeAglFt.toFixed(1)} ft`);
+
+    addAlert(
+      'normal',
+      'MISSION',
+      `Photo captured · ${zoneForCapture} · ${t.altitudeAglFt.toFixed(1)} ft`
+    );
   };
 
+  // Log science sample using real BME680 readings when fresh.
   const logSample = () => {
     const t = telemetryRef.current;
+    const sensor = environmentReadingRef.current;
+
+    const sensorFresh =
+      sensor !== null &&
+      Date.now() - sensor.timestamp <= 3000;
+
+    const tempC = sensorFresh
+      ? sensor.tempC
+      : t.tempC;
+
+    const humidityPct = sensorFresh
+      ? sensor.humidityPct
+      : t.humidityPct;
+
+    const pressureHpa = sensorFresh
+      ? sensor.pressureHpa
+      : t.pressureHpa;
+
+    const source: ScienceSample['source'] =
+      sensorFresh ? 'REAL' : 'SIM';
+
+    const sensorId = sensorFresh
+      ? 'BME680'
+      : 'ENV-DEMO-01';
+
     setScienceSamples((prev) => [
       ...prev,
       {
@@ -389,26 +740,42 @@ export const GcsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         lat: t.lat,
         lon: t.lon,
         altitudeFt: t.altitudeAglFt,
-        tempC: t.tempC,
-        humidityPct: t.humidityPct,
-        pressureHpa: t.pressureHpa,
-        source: t.source,
-        sensorId: 'ENV-DEMO-01',
+        tempC,
+        humidityPct,
+        pressureHpa,
+        source,
+        sensorId,
       },
     ]);
-    const zone = zones.find((z) => z.id === activeZoneId);
-    const off = zone ? Math.abs(t.altitudeAglFt - zone.targetFt) : 0;
+
+    const zone = zones.find(
+      (z) => z.id === activeZoneId
+    );
+
+    const off = zone
+      ? Math.abs(t.altitudeAglFt - zone.targetFt)
+      : 0;
+
     addAlert(
       off > 1.5 ? 'warning' : 'normal',
       'MISSION',
-      `Sample logged · ${activeZoneId} @ ${t.altitudeAglFt.toFixed(1)} ft${off > 1.5 ? ` (target ${zone?.targetFt} ft — off by ${off.toFixed(1)} ft)` : ''}`
+      `Sample logged · ${activeZoneId} · ${
+        sensorFresh ? 'REAL BME680' : 'SIMULATED ENVIRONMENT'
+      } · ${t.altitudeAglFt.toFixed(1)} ft${
+        off > 1.5
+          ? ` (target ${zone?.targetFt} ft — off by ${off.toFixed(1)} ft)`
+          : ''
+      }`
     );
   };
 
+  // Recording
   const toggleRecording = () => {
     const t = telemetryRef.current;
+
     setIsRecording((prev) => {
       const next = !prev;
+
       if (!next) {
         setMedia((m) => [
           {
@@ -425,40 +792,86 @@ export const GcsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           ...m,
         ]);
       }
+
       return next;
     });
-    addAlert('normal', 'MISSION', isRecording ? 'Recording saved' : 'Recording started', true);
+
+    addAlert(
+      'normal',
+      'MISSION',
+      isRecording ? 'Recording saved' : 'Recording started',
+      true
+    );
   };
 
-  const setZoneTarget = (id: string, ft: ZoneTargetFt) =>
-    setZones((prev) => prev.map((z) => (z.id === id ? { ...z, targetFt: ft } : z)));
+  // Science zone controls
+  const setZoneTarget = (
+    id: string,
+    ft: ZoneTargetFt
+  ) =>
+    setZones((prev) =>
+      prev.map((z) =>
+        z.id === id ? { ...z, targetFt: ft } : z
+      )
+    );
 
   const recordZoneCentre = (id = activeZoneId) => {
     const t = telemetryRef.current;
-    setZones((prev) => prev.map((z) => (z.id === id ? { ...z, centre: { lat: t.lat, lon: t.lon } } : z)));
-    addAlert('normal', 'GPS', `${id} centre recorded · ${t.lat.toFixed(6)}, ${t.lon.toFixed(6)}`);
+
+    setZones((prev) =>
+      prev.map((z) =>
+        z.id === id
+          ? { ...z, centre: { lat: t.lat, lon: t.lon } }
+          : z
+      )
+    );
+
+    addAlert(
+      'normal',
+      'GPS',
+      `${id} centre recorded · ${t.lat.toFixed(6)}, ${t.lon.toFixed(6)}`
+    );
   };
 
+  // Payload
   const advancePayload = () => {
-    setPayload((p) => {
-      const next: PayloadState = p === 'SECURED' ? 'ARMED' : 'DEPLOYED';
-      return next;
-    });
+    setPayload((p) =>
+      p === 'SECURED' ? 'ARMED' : 'DEPLOYED'
+    );
+
     addAlert(
       payload === 'SECURED' ? 'warning' : 'normal',
       'MISSION',
-      payload === 'SECURED' ? 'Sensor release ARMED' : payload === 'ARMED' ? `Sensor DEPLOYED at ${deploySite}` : 'Sensor already deployed'
+      payload === 'SECURED'
+        ? 'Sensor release ARMED'
+        : payload === 'ARMED'
+          ? `Sensor DEPLOYED at ${deploySite}`
+          : 'Sensor already deployed'
     );
   };
+
   const resetPayload = () => {
     setPayload('SECURED');
-    addAlert('normal', 'MISSION', 'Payload reset to SECURED', false);
+
+    addAlert(
+      'normal',
+      'MISSION',
+      'Payload reset to SECURED',
+      false
+    );
   };
 
-  const toggleTechTask = (id: TechTaskId) => setTechDone((d) => ({ ...d, [id]: !d[id] }));
+  // Technology mission
+  const toggleTechTask = (id: TechTaskId) =>
+    setTechDone((d) => ({
+      ...d,
+      [id]: !d[id],
+    }));
 
+  // Interventions
   const requestIntervention = () => {
     setInterventions((n) => n + 1);
+
     addAlert(
       'critical',
       'MISSION',
@@ -468,36 +881,112 @@ export const GcsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   };
 
-  const activeTelemetry = isPlayingReplay && history[replayIndex] ? history[replayIndex] : telemetry;
+  // Active telemetry for replay
+  const activeTelemetry =
+    isPlayingReplay && history[replayIndex]
+      ? history[replayIndex]
+      : telemetry;
 
+  // Context value
   const value = useMemo<GcsContextValue>(
     () => ({
       activeTab,
       setActiveTab,
+
       missionType,
       setMissionType,
+
       telemetry: activeTelemetry,
       history,
       isStale,
+
+      environmentReading,
+      environmentStale,
+
+      altStatus,
+      distStatus,
+
+      scienceSamples,
+      alerts,
+      media,
+
+      waypoints,
+      addWaypoint,
+
+      settings,
+      updateSettings: (patch) =>
+        setSettings((p) => ({ ...p, ...patch })),
+
+      settingsOpen,
+      setSettingsOpen,
+
+      helpOpen,
+      setHelpOpen,
+
+      replayIndex,
+      setReplayIndex,
+
+      isPlayingReplay,
+      setIsPlayingReplay,
+
+      capturePhoto,
+      toggleRecording,
+      isRecording,
+
+      addAlert,
+
+      phase,
+      setPhase,
+      remainingSec,
+      clockRunning,
+      toggleClock,
+      resetClock,
+
+      zones,
+      activeZoneId,
+      setActiveZoneId,
+      setZoneTarget,
+      recordZoneCentre,
+      logSample,
+
+      deploySite,
+      setDeploySite,
+      releaseMethod,
+      setReleaseMethod,
+
+      payload,
+      advancePayload,
+      resetPayload,
+
+      techDone,
+      toggleTechTask,
+
+      interventions,
+      requestIntervention,
+
+      toasts,
+      dismissToast,
+    }),
+    [
+      activeTab,
+      missionType,
+      activeTelemetry,
+      history,
+      isStale,
+      environmentReading,
+      environmentStale,
       altStatus,
       distStatus,
       scienceSamples,
       alerts,
       media,
       waypoints,
-      addWaypoint,
       settings,
-      updateSettings: (patch) => setSettings((p) => ({ ...p, ...patch })),
       settingsOpen,
-      setSettingsOpen,
+      helpOpen,
       replayIndex,
-      setReplayIndex,
       isPlayingReplay,
-      setIsPlayingReplay,
-      capturePhoto,
-      toggleRecording,
       isRecording,
-      addAlert,
       phase,
       setPhase,
       remainingSec,
@@ -506,37 +995,33 @@ export const GcsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       resetClock,
       zones,
       activeZoneId,
-      setActiveZoneId,
-      setZoneTarget,
-      recordZoneCentre,
-      logSample,
       deploySite,
-      setDeploySite,
       releaseMethod,
-      setReleaseMethod,
       payload,
-      advancePayload,
-      resetPayload,
       techDone,
-      toggleTechTask,
       interventions,
-      requestIntervention,
       toasts,
+      addWaypoint,
+      addAlert,
       dismissToast,
-    }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [
-      activeTab, missionType, activeTelemetry, history, isStale, altStatus, distStatus, scienceSamples, alerts, media,
-      waypoints, settings, settingsOpen, replayIndex, isPlayingReplay, isRecording, phase, remainingSec,
-      clockRunning, zones, activeZoneId, deploySite, releaseMethod, payload, techDone, interventions, toasts,
     ]
   );
 
-  return <GcsContext.Provider value={value}>{children}</GcsContext.Provider>;
+  return (
+    <GcsContext.Provider value={value}>
+      {children}
+    </GcsContext.Provider>
+  );
 };
 
 export function useGcs(): GcsContextValue {
   const ctx = useContext(GcsContext);
-  if (!ctx) throw new Error('useGcs must be used inside GcsProvider');
+
+  if (!ctx) {
+    throw new Error(
+      'useGcs must be used inside GcsProvider'
+    );
+  }
+
   return ctx;
 }
